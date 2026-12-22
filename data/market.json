@@ -1,0 +1,12 @@
+[
+{"at": "2025-02-01T10:00:00+09:00", "platform": "Platform A", "states": {"a": "C", "b": "C", "c": "W", "d": "W", "e": "C"}},
+{"at": "2025-02-01T10:00:00+09:00", "platform": "Platform B", "states": {"a": "C", "b": "C", "c": "C", "d": "W", "e": "U"}},
+{"at": "2025-02-01T10:05:00+09:00", "platform": "Platform A", "states": {"a": "C", "b": "W", "c": "W", "d": "W", "e": "U"}},
+{"at": "2025-02-01T10:05:00+09:00", "platform": "Platform B", "states": {"a": "C", "b": "W", "c": "C", "d": "C", "e": "U"}},
+{"at": "2025-02-01T10:10:00+09:00", "platform": "Platform A", "states": {"a": "C", "b": "W", "c": "W", "d": "W", "e": "U"}},
+{"at": "2025-02-01T10:10:00+09:00", "platform": "Platform B", "states": {"a": "C", "b": "C", "c": "C", "d": "W", "e": "U"}},
+{"at": "2025-02-01T10:15:00+09:00", "platform": "Platform A", "states": {"a": "W", "b": "W", "c": "W", "d": "W", "e": "U"}},
+{"at": "2025-02-01T10:15:00+09:00", "platform": "Platform B", "states": {"a": "C", "b": "W", "c": "C", "d": "C", "e": "U"}},
+{"at": "2025-02-01T10:20:00+09:00", "platform": "Platform A", "states": {"a": "C", "b": "C", "c": "C", "d": "W", "e": "U"}},
+{"at": "2025-02-01T10:20:00+09:00", "platform": "Platform B", "states": {"a": "C", "b": "C", "c": "C", "d": "W", "e": "U"}}
+]

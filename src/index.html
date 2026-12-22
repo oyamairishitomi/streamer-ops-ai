@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>配信ノート | デモ</title>
+<style>
+body{margin:auto;padding:4vw;max-width:1080px;background:#f3f6fa;color:#162941;font:16px system-ui}
+section,div{background:white;padding:1rem;border-radius:14px;overflow:auto}
+section{border-left:6px solid #08796f}
+table{width:100%;white-space:nowrap;border-collapse:collapse;text-align:right}
+td,th{padding:.65rem;border-bottom:1px solid #e2ebef;font-variant-numeric:tabular-nums}
+th,output{color:#08796f}td:first-child,th:first-child{text-align:left}
+output{font:bold 1.4rem monospace;margin-right:1rem}
+button{background:#133456;color:white;border:none;border-radius:8px;padding:.7rem;cursor:pointer}
+</style>
+<h1>配信ノート</h1>
+<p>デモ用の架空データ ・ 日本時間 ・ 金額は架空単位 ・ — は算出不可</p>
+<section>
+<p>配信30分／休憩5分</p>
+<output id="clock"></output>
+<button id="toggle">開始</button>
+<button id="reset">リセット</button>
+</section>
+<h2>月別の稼働と売上</h2>
+<!--summary-->
+<h2>市場の観測履歴</h2>
+<!--history-->
+<script>
+const clock = document.querySelector('#clock'), toggle = document.querySelector('#toggle')
+const streamSeconds = 30 * 60, breakSeconds = 5 * 60
+let rest = false, left = streamSeconds, end = null
+function tick(){
+  if(end !== null){
+    while(Date.now() >= end){
+      rest = !rest
+      end += (rest ? breakSeconds : streamSeconds)*1000
+    }
+    left = (end-Date.now())/1000
+  }
+  const s = Math.max(0, Math.ceil(left))
+  clock.textContent = (rest ? '休憩 ' : '配信 ') + Math.floor(s/60) + ':' + String(s%60).padStart(2,'0')
+  toggle.textContent = end === null ? '開始' : '一時停止'
+}
+toggle.onclick = () => {
+  tick()
+  end = end === null ? Date.now()+left*1000 : null
+  tick()
+}
+document.querySelector('#reset').onclick = () => {
+  rest = false
+  end = null
+  left = streamSeconds
+  tick()
+}
+tick()
+setInterval(tick,250)
+</script>
+</html>

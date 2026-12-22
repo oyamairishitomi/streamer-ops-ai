@@ -1,0 +1,5 @@
+day,platform,online_min,connected_min
+2025-01-31,Platform A,60,30
+2025-02-01,Platform A,120,90
+2025-02-02,Platform A,60,15
+2025-02-01,Platform B,45,0
